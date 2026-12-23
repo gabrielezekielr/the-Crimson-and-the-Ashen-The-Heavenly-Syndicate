@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Heavenly Syndicate | The Crimson and the Ashen</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
+.creator-message {
+    position: absolute;
+    top: 28%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    opacity: 0.85;
+    animation: creatorFade 2s ease forwards;
+}
+
+.creator-message span {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(11px, 2vw, 15px);
+    letter-spacing: 5px;
+    color: #e4d2a9;
+}
+
+.creator-message p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(17px, 3vw, 23px);
+    letter-spacing: 2px;
+    color: #c8c1b5;
+    margin-top: 10px;
+}
+
+@keyframes creatorFade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 0.85;
+    }
+}
+
+:root {
+    --ivory: #f5f0e6;
+    --gold: #c5a66d;
+    --light-gold: #e4d2a9;
+    --navy: #101522;
+    --deep: #090d17;
+    --crimson: #8d3447;
+    --muted: #aaa49a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--deep);
+    color: var(--ivory);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+}
+
+body.locked {
+    overflow: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* OPENING SEQUENCE */
+
+#opening {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #05060b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 1.4s ease, visibility 1.4s ease;
+}
+
+#opening.finished {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#enterButton {
+    position: absolute;
+    bottom: 12%;
+    padding: 13px 38px;
+    background: transparent;
+    border: 1px solid rgba(197,166,109,.65);
+    color: #e4d2a9;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+#enterButton:hover {
+    background: #c5a66d;
+    color: #090d17;
+    box-shadow: 0 0 25px rgba(197,166,109,.25);
+}
+
+#openingText {
+    width: 90%;
+    padding: 20px;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(22px, 5vw, 48px);
+    font-weight: 400;
+    letter-spacing: 3px;
+    line-height: 1.5;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+#changingTitle {
+    min-width: 0;
+    text-align: right;
+}
+
+#syndicateWord {
+    min-width: max-content;
+    text-align: left;
+}
+
+#openingText.show {
+    opacity: 1;
+}
+
+#openingText.crimson {
+    color: #a7354c;
+}
+
+/* TITLE TRANSFORMATION */
+
+#openingText {
+    transition:
+        opacity 1s ease,
+        transform 1.2s ease,
+        letter-spacing 1.2s ease,
+        color 1.2s ease;
+}
+
+#openingText.transforming {
+    opacity: 0;
+    transform: scale(0.88);
+    letter-spacing: 10px;
+}
+
+#openingText.transformed {
+    opacity: 1;
+    transform: scale(1);
+    letter-spacing: 6px;
+}
+#openingText.final-title {
+    color: #f5f0e6;
+    font-size: clamp(35px, 7vw, 70px);
+    letter-spacing: 6px;
+}
+
+#changingTitle,
+#syndicateWord {
+    display: inline-block;
+    transition:
+        opacity 1.5s ease,
+        color 2s ease,
+        transform 1.5s ease;
+}
+
+#changingTitle {
+    opacity: 1;
+}
+
+#syndicateWord {
+    color: #a7354c;
+}
+
+#openingText.final-stage #changingTitle {
+    opacity: 0;
+    color: #e4d2a9;
+    transform: translateY(12px);
+}
+
+#openingText.final-stage.reveal-new #changingTitle {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#openingText.final-stage #syndicateWord {
+    color: #e4d2a9;
+}
+
+#openingText.removing #changingTitle {
+    opacity: 0;
+    transform: translateY(-12px);
+}
+
+/* MAIN WEBSITE */
+
+#website {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.5s ease;
+}
+
+#website.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* NAVIGATION */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 22px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(9, 13, 23, 0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(197,166,109,.2);
+}
+
+.logo {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    letter-spacing: 3px;
+    color: var(--light-gold);
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #d7d0c4;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.menu-toggle {
+    display: none;
+    color: var(--gold);
+    font-size: 25px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 130px 20px 80px;
+    background:
+        radial-gradient(ellipse at 50% 35%, rgba(197,166,109,.16), transparent 45%),
+        linear-gradient(180deg, #171b29 0%, #101522 55%, #090d17 100%);
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    border: 1px solid rgba(197,166,109,.13);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero::before {
+    transform: scale(1.25);
+}
+
+.hero::after {
+    transform: scale(1.55);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(38px, 7vw, 78px);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: 5px;
+    color: var(--ivory);
+    text-shadow: 0 0 35px rgba(197,166,109,.2);
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--light-gold);
+}
+
+.hero p {
+    max-width: 620px;
+    margin: 25px auto 35px;
+    color: #c4bdaf;
+    font-size: 21px;
+    line-height: 1.7;
+}
+
+.hero-button {
+    display: inline-block;
+    padding: 15px 35px;
+    border: 1px solid var(--gold);
+    color: var(--light-gold);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    transition: .35s;
+}
+
+.hero-button:hover {
+    background: var(--gold);
+    color: var(--deep);
+    box-shadow: 0 0 30px rgba(197,166,109,.2);
+}
+
+.ornament {
+    color: var(--gold);
+    font-size: 25px;
+    margin: 25px 0;
+}
+
+/* GENERAL SECTIONS */
+
+section.content-section {
+    padding: 110px 10%;
+    position: relative;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading small {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 10px;
+}
+
+.section-heading h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(27px, 4vw, 43px);
+    font-weight: 400;
+    margin-top: 15px;
+    color: var(--ivory);
+}
+
+.section-heading .line {
+    width: 65px;
+    height: 1px;
+    background: var(--gold);
+    margin: 25px auto 0;
+}
+
+/* INTRODUCTION */
+
+.introduction {
+    background: var(--ivory);
+    color: #25232a;
+    text-align: center;
+}
+
+.introduction .section-heading h2 {
+    color: #24212a;
+}
+
+.introduction .section-heading small {
+    color: #927347;
+}
+
+.intro-text {
+    max-width: 800px;
+    margin: auto;
+    font-size: 23px;
+    line-height: 1.9;
+    color: #5e5860;
+}
+
+/* ORIGINS */
+
+.origins {
+    background:
+        radial-gradient(ellipse at center, rgba(197,166,109,.09), transparent 65%),
+        var(--navy);
+}
+
+.origin-card {
+    max-width: 900px;
+    margin: auto;
+    padding: 55px;
+    border: 1px solid rgba(197,166,109,.3);
+    background: rgba(255,255,255,.025);
+    text-align: center;
+}
+
+.origin-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 25px;
+    font-weight: 400;
+    color: var(--light-gold);
+    margin-bottom: 25px;
+}
+
+.origin-card p {
+    color: #c3bdaf;
+    font-size: 21px;
+    line-height: 1.8;
+}
+
+/* OSTRAEA */
+
+.ostraea {
+    background: linear-gradient(140deg, #151827, #0b101b);
+}
+
+.ostraea-card {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    border: 1px solid rgba(197,166,109,.25);
+    background: rgba(255,255,255,.025);
+}
+
+.ostraea-art {
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle, rgba(228,210,169,.22), transparent 45%),
+        linear-gradient(145deg, #303346, #111522);
+    position: relative;
+    overflow: hidden;
+}
+
+.ostraea-art::before {
+    content: "✧";
+    font-size: 180px;
+    color: rgba(228,210,169,.5);
+    text-shadow: 0 0 50px rgba(228,210,169,.3);
+}
+
+.ostraea-info {
+    padding: 55px 45px;
+    align-self: center;
+}
+
+.ostraea-info small {
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    letter-spacing: 3px;
+    font-size: 10px;
+}
+
+.ostraea-info h2 {
+    font-family: 'Cinzel', serif;
+    color: var(--ivory);
+    font-weight: 400;
+    font-size: 32px;
+    margin: 18px 0;
+}
+
+.ostraea-info h3 {
+    font-size: 21px;
+    color: var(--light-gold);
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.ostraea-info p {
+    color: #c2bdaf;
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+/* ARCHIVES */
+
+.archives {
+    background: var(--ivory);
+    color: #25232a;
+}
+
+.archives .section-heading h2 {
+    color: #25232a;
+}
+
+.archive-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.archive-item {
+    padding: 40px 25px;
+    text-align: center;
+    border: 1px solid rgba(145,116,70,.4);
+    transition: .3s;
+}
+
+.archive-item:hover {
+    background: #ebe2d2;
+    transform: translateY(-6px);
+}
+
+.archive-item .symbol {
+    font-size: 35px;
+    color: #a48653;
+    margin-bottom: 20px;
+}
+
+.archive-item h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.archive-item p {
+    color: #746d66;
+    font-size: 18px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 45px 20px;
+    text-align: center;
+    background: #080b12;
+    border-top: 1px solid rgba(197,166,109,.2);
+}
+
+footer h3 {
+    font-family: 'Cinzel', serif;
+    color: var(--light-gold);
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #8f8990;
+    font-size: 16px;
+}
+
+/* ANIMATION */
+
+.reveal {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+    header {
+        padding: 18px 6%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        flex-direction: column;
+        text-align: center;
+        background: #0c111d;
+        border-bottom: 1px solid rgba(197,166,109,.2);
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .hero h1 {
+        letter-spacing: 2px;
+    }
+
+    section.content-section {
+        padding: 80px 7%;
+    }
+
+    .ostraea-card {
+        grid-template-columns: 1fr;
+    }
+
+    .ostraea-art {
+        min-height: 250px;
+    }
+
+    .archive-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .origin-card {
+        padding: 35px 22px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body class="locked">
+
+<!-- OPENING MUSIC -->
+<audio id="openingMusic" preload="auto">
+    <source src="Beyond-the-Heavens.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MAIN UI MUSIC -->
+<audio id="mainMusic" preload="auto" loop>
+    <source src="Main UI.mp3" type="audio/mpeg">
+</audio>
+
+<!-- OPENING TITLE SCREEN -->
+<div id="opening">
+
+    <div id="openingText">
+    <span id="changingTitle"></span>
+    <span id="syndicateWord"></span>
+</div>
+
+<div class="creator-message">
+    <span>You are now entering within the Heaven's gate..</span>
+    <p>Press Enter to Send your spirit within the boundaries of Syndicates.</p>
+    <p>Rivero, Gabriel Ezekiel</p>
+</div>
+
+    <button id="enterButton" onclick="startOpening()">
+        ENTER
+    </button>
+
+</div>
+
+<!-- MAIN WEBSITE -->
+<div id="website">
+
+<header>
+    <a href="#home" class="logo">THE HEAVENLY SYNDICATE</a>
+
+    <button class="menu-toggle"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        onclick="toggleMenu()">☰</button>
+
+    <nav id="navigation">
+        <a href="#home">HOME</a>
+        <a href="#introduction">INTRODUCTION</a>
+        <a href="#origins">ORIGINS</a>
+        <a href="#ostraea">THE CREATOR</a>
+        <a href="#archives">ARCHIVES</a>
+    </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+    <div class="hero-content reveal">
+        <div class="eyebrow">THE CRIMSON AND THE ASHEN</div>
+
+        <h1>
+            THE HEAVENLY
+            <span>SYNDICATE</span>
+        </h1>
+
+        <div class="ornament">✧ ───── ✧</div>
+
+        <p>
+            A historical account of the origins,
+            establishment, and figures behind the
+            Supreme Judgement Syndicate.
+        </p>
+
+        <a href="#introduction" class="hero-button">
+            DISCOVER THE CHRONICLES
+        </a>
+    </div>
+</section>
+
+<!-- INTRODUCTION -->
+
+<section class="content-section introduction" id="introduction">
+    <div class="section-heading reveal">
+        <small>THE DIVINE RECORD</small>
+        <h2>An Account Beyond Time</h2>
+        <div class="line"></div>
+    </div>
+
+    <p class="intro-text reveal">
+        Beyond the known history lies an account of the
+        Supreme Judgement Syndicate.
+
+        This archive is dedicated to documenting its
+        origins, its establishment, and the individuals
+        whose existence shaped its history.
+    </p>
+</section>
+
+<!-- ORIGINS -->
+
+<section class="content-section origins" id="origins">
+    <div class="section-heading reveal">
+        <small>THE FIRST CHRONICLE</small>
+        <h2>The Origins</h2>
+        <div class="line"></div>
+    </div>
+
+    <div class="origin-card reveal">
+        <h3>Before the Supreme Judgement Syndicate</h3>
+
+        <p>
+            Every history has a beginning.
+
+            The circumstances surrounding the creation
+            of the Supreme Judgement Syndicate are
+            preserved within these chronicles.
+        </p>
+    </div>
+</section>
+
+<!-- OSTRAEA -->
+
+<section class="content-section ostraea" id="ostraea">
+    <div class="section-heading reveal">
+        <small>THE FOUNDER</small>
+        <h2>The Authority of Divine Retribution</h2>
+        <div class="line"></div>
+    </div>
+
+    <div class="ostraea-card reveal">
+        <div class="ostraea-art"></div>
+
+        <div class="ostraea-info">
+            <small>CREATOR OF THE SYNDICATE</small>
+
+            <h2>OSTRAEA</h2>
+
+            <h3>Authority of Divine Retribution</h3>
+
+            <p>
+                The founder and creator of the
+                Supreme Judgement Syndicate.
+
+                Her place in its history marks the
+                beginning of the organization documented
+                throughout these archives.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ARCHIVES -->
+
+<section class="content-section archives" id="archives">
+    <div class="section-heading reveal">
+        <small>THE COLLECTION</small>
+        <h2>Explore the Archives</h2>
+        <div class="line"></div>
+    </div>
+
+    <div class="archive-grid">
+
+        <div class="archive-item reveal">
+            <div class="symbol">✧</div>
+            <h3>THE AUTHORITIES</h3>
+            <p>Records of the Authorities and their identities.</p>
+        </div>
+
+        <div class="archive-item reveal">
+            <div class="symbol">♛</div>
+            <h3>THE HIERARCHY</h3>
+            <p>The structure and ranks of the Syndicate.</p>
+        </div>
+
+        <div class="archive-item reveal">
+            <div class="symbol">⌖</div>
+            <h3>THE CHRONICLES</h3>
+            <p>Historical accounts and significant events.</p>
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <h3>THE HEAVENLY SYNDICATE</h3>
+    <p>The Crimson and the Ashen · An Original Story</p>
+    <br>
+    <p>© 2026 Rivero. All Rights Reserved.</p>
+</footer>
+
+</div>
+
+<script>
+
+/* OPENING SEQUENCE */
+
+const opening = document.getElementById("opening");
+const openingText = document.getElementById("openingText");
+const changingTitle = document.getElementById("changingTitle");
+const syndicateWord = document.getElementById("syndicateWord");
+const enterButton = document.getElementById("enterButton");
+const creatorMessage = document.querySelector(".creator-message");
+
+const openingMusic = document.getElementById("openingMusic");
+const mainMusic = document.getElementById("mainMusic");
+const website = document.getElementById("website");
+
+let openingStarted = false;
+
+function wait(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+
+async function showTitle(text) {
+    openingText.className = "";
+    changingTitle.textContent = text;
+    syndicateWord.textContent = "";
+
+    await wait(100);
+    openingText.classList.add("show");
+
+    await wait(4000);
+    openingText.classList.remove("show");
+
+    await wait(1200);
+}
+
+async function startOpening() {
+    if (openingStarted) return;
+
+    openingStarted = true;
+    enterButton.disabled = true;
+    enterButton.style.display = "none";
+    creatorMessage.style.display = "none";
+
+    openingMusic.volume = 0.8;
+
+    try {
+        await openingMusic.play();
+    } catch (error) {
+        console.warn("Opening music unavailable:", error);
+    }
+
+    await wait(2500);
+
+    await showTitle("The Crimson and the Ashen");
+
+    // SUPREME JUDGEMENT SYNDICATE
+    changingTitle.textContent = "SUPREME JUDGEMENT";
+    syndicateWord.textContent = "SYNDICATE";
+
+    openingText.className = "crimson";
+    await wait(100);
+    openingText.classList.add("show");
+
+    await wait(4000);
+
+    // Remove SUPREME JUDGEMENT while preserving its space
+const titleWidth = changingTitle.getBoundingClientRect().width;
+
+changingTitle.style.width = `${titleWidth}px`;
+changingTitle.style.flex = `0 0 ${titleWidth}px`;
+
+openingText.classList.add("removing");
+await wait(1600);
+
+changingTitle.textContent = "";
+openingText.classList.remove("removing");
+
+    await wait(800);
+
+    // THE HEAVENLY SYNDICATE
+    changingTitle.textContent = "THE HEAVENLY";
+openingText.classList.add("final-stage");
+
+await wait(100);
+openingText.classList.add("show");
+openingText.classList.add("reveal-new");
+
+    await wait(4000);
+
+    openingText.classList.remove("show");
+    await wait(1200);
+
+    opening.classList.add("finished");
+    await wait(1400);
+
+    website.classList.add("visible");
+    document.body.classList.remove("locked");
+
+    // Keep the opening soundtrack playing after the intro
+openingMusic.volume = 0.8;
+
+// Do not pause or reset openingMusic here.
+
+    document.querySelectorAll(".reveal").forEach(element => {
+        observer.observe(element);
+    });
+}
+
+/* NAVIGATION */
+
+function toggleMenu() {
+    const nav = document.getElementById("navigation");
+    const button = document.querySelector(".menu-toggle");
+
+    nav.classList.toggle("active");
+
+    button.setAttribute(
+        "aria-expanded",
+        nav.classList.contains("active")
+    );
+}
+
+document.querySelectorAll("#navigation a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navigation").classList.remove("active");
+
+        document.querySelector(".menu-toggle")
+            .setAttribute("aria-expanded", "false");
+    });
+});
+
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+</script>
+
+</body>
+</html>
